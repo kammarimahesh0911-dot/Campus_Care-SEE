@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  FILE: my-complaints.html
+  MY COMPLAINTS: the list of all complaints of the student, with search and filters.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>My Complaints · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Student Portal) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Student Portal</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <a href="submit-complaint.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M6 3h6l3 3v11H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9v5M7.5 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Submit Complaint</span></a>
+      <a href="my-complaints.html" class="active"><svg viewBox="0 0 20 20" fill="none"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="5.5" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="4" cy="14.5" r="1" fill="currentColor"/></svg><span>My Complaints</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="notifications.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M5 14.5V9a5 5 0 0110 0v5.5l1.3 1.5H3.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17a2 2 0 004 0" stroke="currentColor" stroke-width="1.6"/></svg><span>Notifications</span><span class="badge-count">3</span></a>
+      <a href="help.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M7.8 8a2.2 2.2 0 014.2.8c0 1.6-2 1.6-2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r=".9" fill="currentColor"/></svg><span>Help Center</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar">AK</span>
+      <div><div class="side-foot-name">Aisha Khan</div><div class="side-foot-role">Student</div></div>
+      <a class="switch small" href="admin/dashboard.html" title="Switch to staff workspace">Staff view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <!-- Welcome banner with a shortcut button to submit a new complaint -->
+  <main class="main"><div class="card card-pad" style="display:flex; align-items:center; gap:20px; margin-bottom:20px; flex-wrap:wrap;">
+  <div style="flex:1; min-width:260px;">
+    <h2 style="font-size:19px;">Hi, Aisha — your voice helps improve campus.</h2>
+    <p class="muted small" style="margin-top:-4px;">All updates on your complaints are always available right here.</p>
+    <p class="small" style="margin-top:10px;"><b style="color:var(--ink);">3 of your complaints have been resolved.</b> Thank you for making campus better for everyone.</p>
+  </div>
+  <a class="btn btn-gold" href="submit-complaint.html"><svg viewBox="0 0 20 20" fill="none" width="15" height="15"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Submit a complaint</a>
+</div>
+
+<!-- SEARCH + CATEGORY FILTER. script.js (initMyComplaints) hides rows that do not match as the user types -->
+<div class="filter-bar">
+  <div class="input-icon" style="flex:1; min-width:220px;"><svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <input class="input" id="searchBox" aria-label="Search complaints" placeholder="Search by case ID or keyword">
+  </div>
+  <select class="input" id="catFilter" aria-label="Category">
+    <option value="all">All categories</option>
+    <option value="Facilities">Facilities</option><option value="Maintenance">Maintenance</option><option value="Housekeeping">Housekeeping</option><option value="IT &amp; Network">IT &amp; Network</option><option value="Hostel">Hostel</option><option value="Mess &amp; Food">Mess &amp; Food</option><option value="Academics">Academics</option><option value="Security">Security</option>
+  </select>
+</div>
+
+<!-- STATUS TABS: All / Open / In progress / Resolved / Closed. Clicking one filters the list below -->
+<div class="tabs" style="margin-bottom:18px;"><div class="tab active">All · 8</div><div class="tab">Open · 0</div><div class="tab">In progress · 4</div><div class="tab">Resolved · 3</div><div class="tab">Closed · 1</div></div>
+
+<div class="card">
+  <!-- COMPLAINT LIST. Complaints submitted in this browser are inserted at the TOP by JavaScript (buildStudentRow) -->
+  <div id="complaintList">
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0187" data-case="CC-2024-0187" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0187</div>
+      <div class="rtitle">Water leaking from ceiling in Hostel C<div class="rmeta">Facilities Office is on it — inspection scheduled</div></div>
+      <div class="rcat">Maintenance</div>
+      <div class="rdate">May 18, 2024</div>
+      <span class="pill pill-progress">In progress</span>
+    </a>
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0150" data-case="CC-2024-0150" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0150</div>
+      <div class="rtitle">Drainage block near Hostel C washroom<div class="rmeta">Facilities Office is clearing the drain</div></div>
+      <div class="rcat">Maintenance</div>
+      <div class="rdate">May 18, 2024</div>
+      <span class="pill pill-progress">In progress</span>
+    </a>
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0142" data-case="CC-2024-0142" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0142</div>
+      <div class="rtitle">Library AC not working<div class="rmeta">Facilities Office expects to fix it by tomorrow</div></div>
+      <div class="rcat">Facilities</div>
+      <div class="rdate">May 18, 2024</div>
+      <span class="pill pill-progress">In progress</span>
+    </a>
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0131" data-case="CC-2024-0131" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0131</div>
+      <div class="rtitle">Wi-Fi not working in Block B<div class="rmeta">IT Services is working on it</div></div>
+      <div class="rcat">IT &amp; Network</div>
+      <div class="rdate">May 12, 2024</div>
+      <span class="pill pill-progress">In progress</span>
+    </a>
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0105" data-case="CC-2024-0105" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0105</div>
+      <div class="rtitle">Broken bench in front of Admin Block<div class="rmeta">Bench repaired</div></div>
+      <div class="rcat">Maintenance</div>
+      <div class="rdate">May 02, 2024</div>
+      <!-- Pill colours come from CSS: pill-open, pill-progress, pill-resolved, pill-closed -->
+      <span class="pill pill-resolved">Resolved</span>
+    </a>
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0101" data-case="CC-2024-0101" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0101</div>
+      <div class="rtitle">Broken window in Hostel C Room C-15<div class="rmeta">Window glass replaced</div></div>
+      <div class="rcat">Hostel</div>
+      <div class="rdate">May 01, 2024</div>
+      <span class="pill pill-resolved">Resolved</span>
+    </a>
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0090" data-case="CC-2024-0090" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0090</div>
+      <div class="rtitle">Water dispenser not working in Hostel 2<div class="rmeta">Dispenser fixed on site</div></div>
+      <div class="rcat">Hostel</div>
+      <div class="rdate">Apr 28, 2024</div>
+      <span class="pill pill-resolved">Resolved</span>
+    </a>
+    <a class="row-item" href="complaint-detail.html?id=CC-2024-0075" data-case="CC-2024-0075" style="padding:15px 18px;">
+      <div class="rid">CC-2024-0075</div>
+      <div class="rtitle">Cafeteria food quality issue<div class="rmeta">Closed after feedback from canteen</div></div>
+      <div class="rcat">Mess &amp; Food</div>
+      <div class="rdate">Apr 26, 2024</div>
+      <span class="pill pill-closed">Closed</span>
+    </a>
+  </div>
+</div>
+
+<div class="topline" style="margin-top:16px; align-items:center;">
+  <!-- Footer text - JavaScript updates it, e.g. "Showing 3 of 8 complaints" -->
+  <p class="small muted">Showing all 8 complaints</p>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="js/data.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

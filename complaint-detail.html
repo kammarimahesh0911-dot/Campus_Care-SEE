@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  FILE: complaint-detail.html
+  COMPLAINT DETAIL (student view): one case with progress steps, updates and team.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Complaint · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Student Portal) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Student Portal</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <a href="submit-complaint.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M6 3h6l3 3v11H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9v5M7.5 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Submit Complaint</span></a>
+      <a href="my-complaints.html" class="active"><svg viewBox="0 0 20 20" fill="none"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="5.5" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="4" cy="14.5" r="1" fill="currentColor"/></svg><span>My Complaints</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="notifications.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M5 14.5V9a5 5 0 0110 0v5.5l1.3 1.5H3.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17a2 2 0 004 0" stroke="currentColor" stroke-width="1.6"/></svg><span>Notifications</span><span class="badge-count">3</span></a>
+      <a href="help.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M7.8 8a2.2 2.2 0 014.2.8c0 1.6-2 1.6-2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r=".9" fill="currentColor"/></svg><span>Help Center</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar">AK</span>
+      <div><div class="side-foot-name">Aisha Khan</div><div class="side-foot-role">Student</div></div>
+      <a class="switch small" href="admin/dashboard.html" title="Switch to staff workspace">Staff view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <main class="main"><p class="small muted" style="margin-bottom:4px;"><a href="my-complaints.html" style="color:var(--text-soft);">My complaints</a> / <span id="crumbId"></span></p>
+<div class="topline">
+  <div>
+    <!-- These elements start EMPTY. initStudentCaseDetail() fills them using the ID in the URL (?id=CC-2024-0187) -->
+    <h1 id="caseTitle" style="font-size:24px;">Loading…</h1>
+    <p style="display:flex; align-items:center; gap:10px; margin-top:2px;">Case ID: <span id="caseId"></span> <span class="pill" id="casePill"></span></p>
+  </div>
+  <div class="topline-actions"><button class="btn btn-outline" type="button"><svg viewBox="0 0 20 20" fill="none" width="15" height="15"><path d="M10 3v9M6.5 9L10 12.5 13.5 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14v1.5A1.5 1.5 0 005.5 17h9a1.5 1.5 0 001.5-1.5V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Download receipt</button></div>
+</div>
+<!-- Shown only if the browser has JavaScript turned off -->
+<noscript><p>This page needs JavaScript to load the complaint.</p></noscript>
+<div class="grid-2">
+  <div>
+    <!-- PROGRESS STEPPER (Submitted -> Assigned -> In progress/Resolved) is drawn by JavaScript inside #stepper -->
+    <div class="card card-pad" style="margin-bottom:18px;"><h3 style="font-size:15px; margin-bottom:16px;">Current status</h3><div id="stepper" style="display:flex; align-items:center;"></div></div>
+    <div class="card card-pad" style="margin-bottom:18px;">
+      <!-- Details card: the <b> elements with ids (kvCat, kvLoc ...) receive the case data -->
+      <h3 style="font-size:15px;">Complaint details</h3>
+      <div class="kv"><span>Category</span><b id="kvCat"></b></div>
+      <div class="kv"><span>Location</span><b id="kvLoc"></b></div>
+      <div class="kv"><span>Submitted on</span><b id="kvDate"></b></div>
+      <div class="spacer-16"></div>
+      <p class="small muted" id="kvDesc" style="line-height:1.6;"></p>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:15px;">Updates</h3>
+      <!-- UPDATES TIMELINE + reply box. The reply only appears on screen (demo, not stored) -->
+      <ul class="timeline" id="updateList" style="margin-top:14px;"></ul>
+      <div class="input-icon" style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+        <input class="input" id="replyInput" aria-label="Reply" placeholder="Type your reply…" style="flex:1;">
+        <button class="btn btn-gold btn-sm" type="button">Send reply</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <!-- Assigned team box (name, email, availability) - filled by JavaScript -->
+    <div class="card card-pad" style="margin-bottom:18px;"><h3 style="font-size:15px;">Assigned team</h3><div id="teamBox" style="margin-top:10px;"></div></div>
+    <!-- Attachment names - filled by JavaScript -->
+    <div class="card card-pad" style="margin-bottom:18px;"><h3 style="font-size:15px;">Attachments</h3><div id="attachBox"></div></div>
+    <!-- Link to the FAQ section on the Help page (help.html#faq jumps to the element with id="faq") -->
+    <div class="card card-pad"><h3 style="font-size:15px;">Need more help?</h3>
+      <p class="small muted">Find answers to common questions or get in touch with support.</p>
+      <a href="help.html#faq" class="btn btn-outline btn-block btn-sm">Visit FAQs</a></div>
+  </div>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="js/data.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

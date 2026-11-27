@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  FILE: admin/case-detail.html
+  ADMIN CASE DETAIL: manage ONE complaint - change status, priority, team, assignee, add notes.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Case · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Admin Workspace) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Admin Workspace</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="inbox.html" class="active"><svg viewBox="0 0 20 20" fill="none"><path d="M3 11l1.6-6.4A1.5 1.5 0 016 3.5h8a1.5 1.5 0 011.4 1.1L17 11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 11h4.3l1 2h3.4l1-2H17v4.5A1.5 1.5 0 0115.5 17h-11A1.5 1.5 0 013 15.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Complaint Inbox</span><span class="badge-count">128</span></a>
+      <a href="inbox.html?view=mine" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="8.3" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-3 2.4-5 5.3-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.5 12.3l1.7 1.7 3-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Assigned to me</span></a>
+      <a href="teams.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8" r="2.1" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M12.5 12.7c2 .2 3.5 1.5 3.5 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Teams</span></a>
+      <a href="analytics.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M4 16.5V11M9 16.5V5M14 16.5v-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Analytics</span></a>
+      <a href="settings.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5v1.6M10 14.9v1.6M16.5 10h-1.6M5.1 10H3.5M14.6 5.4l-1.1 1.1M6.5 13.5l-1.1 1.1M14.6 14.6l-1.1-1.1M6.5 6.5L5.4 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Settings</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar" style="background:var(--slate);">JL</span>
+      <div><div class="side-foot-name">Jordan Lee</div><div class="side-foot-role">Service Admin</div></div>
+      <a class="switch small" href="../dashboard.html" title="Switch to student portal">Student view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <main class="main"><p class="small muted" style="margin-bottom:4px;"><a href="inbox.html" style="color:var(--text-soft);">Complaint inbox</a> / <span id="crumbId"></span></p>
+<div class="topline">
+  <div>
+    <h1 style="font-size:22px; display:flex; align-items:center; gap:10px;">Loading… <span class="pill pill-closed"></span></h1>
+    <p id="caseSub" style="margin-top:2px;"></p>
+  </div>
+  <div class="topline-actions">
+    <button class="btn btn-outline" type="button"><svg viewBox="0 0 20 20" fill="none" width="15" height="15"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 16.5c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16.5 6.5v3M15 8h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Assign</button>
+    <button class="btn btn-primary" type="button"><svg viewBox="0 0 20 20" fill="none" width="15" height="15"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Resolve case</button>
+  </div>
+</div>
+<!-- Shown only if JavaScript is disabled -->
+<noscript><p>This page needs JavaScript to load the case.</p></noscript>
+<!-- THREE columns: 1) complaint details  2) activity log + notes  3) case control (status, priority, team, assignee) -->
+<div class="grid-3">
+  <div class="card card-pad">
+    <h3 style="font-size:15px;">Complaint details</h3>
+    <!-- .kv = "key / value" row. JS finds each row by its label text and fills the <b> value -->
+    <div class="kv"><span>Reported by</span><b style="display:flex; align-items:center; gap:6px;"><span class="avatar" style="width:22px;height:22px;font-size:10px;"></span> </b></div>
+    <div class="kv"><span>Category</span><b></b></div>
+    <div class="kv"><span>Location</span><b></b></div>
+    <div class="kv"><span>Incident time</span><b id="kvIncident"></b></div>
+    <div class="spacer-16"></div>
+    <h3 style="font-size:13px; margin-bottom:4px;">Description</h3>
+    <p class="small muted" style="line-height:1.6;"></p>
+    <div class="spacer-16"></div>
+    <h3 style="font-size:13px; margin-bottom:8px;" id="evidenceHead">Evidence</h3>
+    <div id="evidenceBox" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+  </div>
+  <div class="card card-pad">
+    <!-- ACTIVITY TIMELINE (built by JS: submitted, auto-routed, assigned, updates ...) -->
+    <h3 style="font-size:15px;">Activity</h3>
+    <ul class="timeline" style="margin-top:14px;"></ul>
+    <!-- Two tabs: "Internal note" (staff only) or "Public update" (student can see it) -->
+    <div class="tabs" style="margin-top:16px; margin-bottom:10px;"><div class="tab active">Internal note</div><div class="tab">Public update</div></div>
+    <textarea class="input" id="noteInput" aria-label="Message" placeholder="Type your message…" style="min-height:64px;"></textarea>
+    <div class="topline" style="margin-top:10px;">
+      <button class="btn btn-primary btn-sm" type="button">Send update</button>
+    </div>
+  </div>
+  <div>
+    <div class="card card-pad" style="margin-bottom:18px;">
+      <!-- CASE CONTROL: changing any drop-down updates the page and adds a line to the activity log (not stored permanently - demo) -->
+      <h3 style="font-size:15px;">Case control</h3>
+      <div class="field" style="margin-top:12px;"><label for="caseStatus">Status</label><select class="input" id="caseStatus"><option>Open</option><option>In progress</option><option>Resolved</option><option>Closed</option></select></div>
+      <div class="field"><label for="casePriority">Priority</label><select class="input" id="casePriority"><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+      <div class="field"><label for="caseTeam">Assigned team</label><select class="input" id="caseTeam"><option>Facilities Office</option><option>IT Services</option><option>Hostel Management</option><option>Student Affairs</option></select></div>
+      <div class="field"><label for="caseAssignee">Assignee</label><select class="input" id="caseAssignee"></select></div>
+      <!-- SLA = time left to respond; shown in red when under 2 hours -->
+      <div class="kv" style="margin-top:6px;"><span>SLA</span><b id="caseSla"></b></div>
+    </div>
+    <!-- Related cases (listed in the "related" field of the case in data.js) -->
+    <div class="card card-pad"><h3 style="font-size:15px;">Related cases</h3><div class="rows" id="relatedBox"></div></div>
+  </div>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="../js/data.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/animations.js"></script>
+</body>
+</html>

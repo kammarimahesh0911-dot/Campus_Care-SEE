@@ -1,0 +1,1962 @@
+/* =====================================================================
+   CampusCare - styles.css
+   ONE stylesheet for every page. How it is organised (top to bottom):
+     1. Variables, resets and base text      5. Forms (inputs, buttons, radio cards)
+     2. Buttons                              6. Timeline, tabs, login page, small parts
+     3. Layouts (sidebar, topline, grids)    7. Responsive rules (@media) for tablets / phones
+     4. Cards, stats, pills, lists, tables   8. Dark mode, theme bar and chatbot styles
+   Tip: use your browser's Inspect tool to see which class applies to an element.
+   ===================================================================== */
+
+/* CSS VARIABLES (custom properties): colours and shadow are defined ONCE here and reused everywhere as var(--name).
+      Changing a value here (for example --gold) changes the colour on every page. */
+:root {
+  --ink: #243447;
+  --muted: #6b7785;
+  --line: #dfe5eb;
+  --page: #f5f7fa;
+  --white: #ffffff;
+  --navy: #203a5f;
+  --blue: #2f6fbd;
+  --blue-light: #eaf2fc;
+  --green: #2e7d5b;
+  --green-light: #e8f5ee;
+  --amber: #a86d08;
+  --amber-light: #fff4d8;
+  --red: #b54747;
+  --red-light: #fdecec;
+  --gold: #e5ad3d;
+  --gold-deep: #9a6b12;
+  --shadow: 0 3px 12px rgba(36, 52, 71, 0.06);
+  /* Text that sits on a DARK or COLOURED background (sidebar, buttons, active tabs).
+     It stays white in BOTH themes. (--white changes to a dark colour in dark mode, so it must not be used for text.) */
+  --on-dark: #ffffff;
+  /* Dark-blue text used for case IDs and notices: light colour in light mode, near-white in dark mode. */
+  --navy-text: #203a5f;
+}
+
+/* box-sizing: border-box makes padding/border count INSIDE an element's width, so layouts do not overflow unexpectedly. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+}
+
+/* BASE PAGE STYLE: text colour, background, font and line spacing for the whole website. */
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+/* Heading sizes: h1 = page title, h2 = section title, h3 = card title. */
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+p {
+  color: var(--muted);
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+/* Links change look when the mouse is over them. */
+a:hover {
+  text-decoration: underline;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+/* Hover effect for every button: slightly lifted look so the user knows it is clickable. */
+.btn:hover {
+  text-decoration: none;
+  border-color: #b9c5d1;
+  background: #f8fafc;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* BUTTON VARIANTS: .btn-primary (navy), .btn-gold (main action), .btn-outline (secondary), .btn-block (full width). */
+.btn-primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-dark);
+}
+
+.btn-primary:hover {
+  background: #162d4c;
+  border-color: #162d4c;
+  color: var(--on-dark);
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #30230d;
+}
+
+.btn-gold:hover {
+  background: #d59a25;
+  border-color: #d59a25;
+  color: #30230d;
+}
+
+.btn-outline {
+  background: var(--white);
+}
+
+.btn-sm {
+  min-height: 31px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+  text-align: center;
+}
+
+/* Main layouts */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR (left menu): fixed width, dark background, always visible on desktop. */
+.sidebar {
+  width: 235px;
+  flex: 0 0 235px;
+  padding: 22px 15px;
+  background: var(--navy);
+  color: #dce7f4;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 28px;
+  padding: 0 7px;
+}
+
+/* Logo icon + product name at the top of the sidebar. */
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.brand-name {
+  color: var(--on-dark);
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.brand-tag {
+  color: #aebfd3;
+  font-size: 11px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  color: #dce7f4;
+  font-size: 14px;
+}
+
+.nav a svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.nav a:hover,
+/* The menu item of the CURRENT page (class "active" is written in the HTML) gets a highlighted background. */
+.nav a.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+.nav .badge-count {
+  margin-left: auto;
+}
+
+/* User box at the bottom of the sidebar (avatar, name, role, switch-view link). */
+.side-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 16px 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.side-foot-name {
+  color: var(--on-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.side-foot-role {
+  color: #aebfd3;
+  font-size: 11px;
+}
+
+.switch {
+  margin-left: auto;
+  color: #b9d4f2;
+  font-size: 12px;
+}
+
+/* AVATAR: small round badge showing a person's initials. */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--on-dark);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.main {
+  width: 100%;
+  max-width: 1400px;
+  padding: 32px 36px;
+}
+
+/* TOPLINE: the row at the top of a page with the title on the left and action buttons on the right (flexbox). */
+.topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.topline p {
+  margin-bottom: 0;
+}
+
+.topline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Cards and statistics */
+.card {
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* CARD: white rounded box with a soft shadow. .card-pad adds inner spacing. */
+.card-pad {
+  padding: 20px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.section-head h3 {
+  margin-bottom: 0;
+}
+
+.stat-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+/* STAT CARD: one big number + a small label (e.g. "8 Total complaints"). The tone-* classes change the accent colour. */
+.stat {
+  min-width: 155px;
+  flex: 1;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 7px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.stat.tone-forest {
+  border-top-color: var(--green);
+}
+
+.stat.tone-amber,
+.stat.tone-gold {
+  border-top-color: var(--amber);
+}
+
+.stat.tone-rust {
+  border-top-color: var(--red);
+}
+
+.stat.tone-slate {
+  border-top-color: var(--blue);
+}
+
+.stat .num {
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.stat .label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* GRID: .grid-2 = two columns, .grid-3 = three columns. They collapse to one column on phones (see media queries). */
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Status pills */
+/* PILL: small rounded status/priority label. Each status has its own colour class:
+      pill-open, pill-progress, pill-resolved, pill-closed, pill-urgent. */
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-open {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.pill-progress {
+  background: var(--amber-light);
+  color: var(--amber);
+}
+
+.pill-resolved {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.pill-urgent {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.pill-closed {
+  background: #eef1f4;
+  color: var(--muted);
+}
+
+.link {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pending {
+  color: var(--amber);
+}
+
+/* Lists and tables */
+/* ROWS: clickable list rows used for complaints (.row-item = one row; .rid = case ID, .rtitle = title, .rmeta = small text, .rdate = date). */
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 4px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.row-item:first-child {
+  border-top: 0;
+}
+
+.row-item:hover {
+  background: #f8fafc;
+  text-decoration: none;
+}
+
+.rid {
+  width: 92px;
+  flex: none;
+  color: var(--navy-text);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.rtitle {
+  min-width: 0;
+  flex: 1;
+}
+
+.rmeta,
+.rcat,
+.rdate {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rcat,
+.rdate {
+  width: 105px;
+  flex: none;
+}
+
+.rtitle .rmeta {
+  margin-top: 2px;
+}
+
+/* TABLES (admin inbox, priority queue, analytics): header style, cell padding, row hover highlight. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f5f7fa;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+tr:hover td {
+  background: #fbfcfd;
+}
+
+.case-link a {
+  font-weight: bold;
+}
+
+/* Forms */
+/* FORM FIELDS: .field = label + input group, .input = text box / drop-down / textarea. A red border (class .cc-error) is added by JavaScript on errors. */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #cbd5df;
+  border-radius: 6px;
+  outline: none;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: #9aa6b2;
+}
+
+/* Highlight the box the user is typing in (also helps keyboard users). */
+.input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 111, 189, 0.13);
+}
+
+textarea.input {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Input with a small icon inside it (search box, e-mail, password). */
+.input-icon {
+  position: relative;
+}
+
+.input-icon svg {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.input-icon .input {
+  padding-left: 38px;
+}
+
+.hint {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.checkbox-row {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.radio-card {
+  display: block;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.radio-card:hover,
+.radio-card.picked {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+.radio-card b {
+  display: block;
+  font-size: 13px;
+}
+
+.radio-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Timeline and small panels */
+/* TIMELINE: vertical list with dots and a connecting line, used for case updates and activity logs. .pending = greyed future step. */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  margin-left: 5px;
+  padding: 0 0 17px 15px;
+  border-left: 2px solid #cbd5df;
+}
+
+.timeline b {
+  display: block;
+  font-size: 13px;
+}
+
+.timeline .ts {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.timeline p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.bar {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e8edf2;
+}
+
+/* PROGRESS BAR: the outer .bar is the grey track, the inner <span> is the coloured fill - its width (in HTML/JS) sets the percentage. */
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--blue);
+}
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* TABS: clickable labels (All / Open / ...). The .active tab is highlighted by JavaScript. */
+.tab {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+  font-size: 13px;
+}
+
+.tab.active {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--on-dark);
+}
+
+/* FILTER BAR: the search box and drop-downs placed in one row above lists/tables. */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-bar select,
+.filter-bar .input-icon {
+  min-width: 160px;
+  flex: 1;
+}
+
+/* Login page */
+.split {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LOGIN PAGE: .split is a two-column layout. .split-art = left branding panel, .split-form = right panel, .form-card = the white login box. */
+.split-art {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  padding: 52px 7%;
+  background: var(--navy);
+  color: #edf4fb;
+}
+
+.split-art h1 {
+  max-width: 540px;
+  margin-top: 90px;
+  color: var(--on-dark);
+  font-size: 32px;
+}
+
+.split-art p {
+  max-width: 520px;
+  color: #c0d0e2;
+}
+
+.split-feat {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin-top: 22px;
+}
+
+.split-feat > svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  color: var(--gold);
+}
+
+.split-feat b {
+  display: block;
+  color: var(--on-dark);
+  font-size: 14px;
+}
+
+.split-feat span {
+  display: block;
+  color: #b7c8da;
+  font-size: 12px;
+}
+
+.split-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44%;
+  min-width: 280px;
+  padding: 36px;
+  background: var(--white);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.form-card .lede {
+  margin-top: -2px;
+  margin-bottom: 25px;
+}
+
+/* The line with the word "or" between the sign-in button and the SSO button. */
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.divider-or::before,
+.divider-or::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+.form-foot {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.notice {
+  padding: 12px 14px;
+  border: 1px solid #cfe0f4;
+  border-radius: 6px;
+  background: var(--blue-light);
+  color: var(--navy-text);
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.spacer-16 {
+  height: 16px;
+}
+
+.spacer-24 {
+  height: 24px;
+}
+
+.upload-box {
+  padding: 20px;
+  border: 1px dashed #b9c5d1;
+  border-radius: 6px;
+  background: #fafcfe;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Small box showing an attached file name. */
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 13px;
+}
+
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 4px;
+  background: #edf1f5;
+  color: var(--muted);
+}
+
+/* Small red number bubble on menu items (unread notifications, inbox count). */
+.badge-count {
+  display: inline-block;
+  min-width: 19px;
+  padding: 2px 5px;
+  border-radius: 10px;
+  background: var(--red);
+  color: var(--on-dark);
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* KV rows ("key / value"): label on the left, bold value on the right, used in the case detail cards. */
+.kv:first-child {
+  border-top: 0;
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  border-radius: 20px;
+  background: #cbd5df;
+  vertical-align: middle;
+}
+
+/* TOGGLE SWITCH: a pill-shaped on/off switch. Class "on" moves the knob to the right and changes the colour. */
+.toggle.on {
+  background: var(--green);
+}
+
+.toggle::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--white);
+  content: "";
+  transition: left 0.2s;
+}
+
+.toggle.on::after {
+  left: 19px;
+}
+
+.team-card {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+/* Team cards (admin Teams page): icon, team name, member avatars and counts. */
+.team-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 6px;
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.stack {
+  display: flex;
+}
+
+.stack .avatar {
+  width: 25px;
+  height: 25px;
+  margin-left: -6px;
+  border: 2px solid var(--white);
+  font-size: 10px;
+}
+
+.rule-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* Routing rule rows on the admin Teams page. */
+.rule-row:first-child {
+  border-top: 0;
+}
+
+.rule-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 5px;
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+/* RESPONSIVE DESIGN: @media rules apply only when the screen is narrower than the given width.
+   Here the sidebar and grids are rearranged so the site is usable on tablets and phones. */
+@media (max-width: 900px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    padding: 26px 24px;
+  }
+
+  .split-art {
+    padding: 40px 5%;
+  }
+
+  .split-form {
+    flex-basis: 48%;
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .shell {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 14px 16px;
+  }
+
+  .sidebar .brand {
+    margin-bottom: 10px;
+  }
+
+  .nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+  }
+
+  .nav a {
+    min-width: max-content;
+  }
+
+  .side-foot {
+    display: none;
+  }
+
+  .main {
+    padding: 24px 16px;
+  }
+
+  .row-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .rid {
+    width: auto;
+  }
+
+  .rtitle {
+    min-width: calc(100% - 110px);
+  }
+
+  .rcat,
+  .rdate {
+    width: auto;
+  }
+
+  .split {
+    display: block;
+  }
+
+  .split-art {
+    min-height: 330px;
+    padding: 30px 24px;
+  }
+
+  .split-art h1 {
+    margin-top: 42px;
+    font-size: 26px;
+  }
+
+  .split-form {
+    min-width: 0;
+    padding: 42px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  .stat-row {
+    gap: 10px;
+  }
+
+  .stat {
+    min-width: calc(50% - 5px);
+  }
+
+  .card-pad {
+    padding: 16px;
+  }
+
+  .topline-actions,
+  .topline-actions .btn {
+    width: 100%;
+  }
+
+  .filter-bar > * {
+    width: 100%;
+  }
+}
+/* ---------- Added: modal, board view, focus states ---------- */
+.cc-overlay{position:fixed;inset:0;z-index:9000;background:rgba(20,20,20,.5);display:flex;align-items:center;justify-content:center;padding:16px;}
+.cc-modal{background:#fff;border-radius:12px;max-width:520px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:22px;}
+.cc-modal h2{font-size:19px;margin:0 0 4px;}
+.cc-modal .cc-sub{color:var(--text-soft);font-size:13px;margin:0 0 14px;}
+.cc-modal .cc-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;}
+.cc-modal details{border-bottom:1px solid var(--line);padding:10px 0;}
+.cc-modal summary{cursor:pointer;font-weight:600;font-size:14px;}
+.cc-modal details p{margin:8px 0 0;font-size:13.5px;color:var(--text-soft);line-height:1.55;}
+.cc-modal .cc-note{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+.cc-modal .cc-note.unread{font-weight:600;}
+.cc-modal .cc-switch{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.cc-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 18px;}
+.cc-board h4{margin:0 0 8px;font-size:13px;}
+.cc-board .cc-card{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff;font-size:13px;}
+.cc-board .cc-card b{display:block;margin-bottom:4px;}
+.cc-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;margin-bottom:14px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff;}
+.toggle{cursor:pointer;}
+.toggle:focus-visible,.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
+@media (max-width:900px){.cc-board{grid-template-columns:1fr;}}
+
+/* ---------- Added: variables the markup already used but were never defined ---------- */
+:root{--text-soft:var(--muted);--text-faint:#9aa6b2;--forest:var(--green);--forest-tint:var(--green-light);--slate:#4a5d73;--rust:var(--red);--rust-tint:var(--red-light);--paper-dim:#edf1f5;--gray:#9aa6b2;}
+.link-btn{background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--gold-deep);cursor:pointer;}
+.link-btn:hover{text-decoration:underline;}
+.radio-card{display:flex;gap:10px;align-items:flex-start;cursor:pointer;}
+.radio-card input{margin-top:3px;}
+a.team-card{color:inherit;}
+a.team-card:hover{text-decoration:none;border-color:#b9c5d1;background:#f8fafc;}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0;}
+.faq summary{cursor:pointer;font-weight:600;font-size:14px;}
+.faq details p{margin:8px 0 0;font-size:13.5px;}
+.switch-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;}
+.switch-row:first-child{border-top:0;}
+.note-row{display:block;padding:14px 4px;border-top:1px solid var(--line);color:var(--ink);font-size:14px;}
+.note-row:first-child{border-top:0;}
+.note-row.unread{font-weight:600;}
+.card + .card{margin-top:0;}
+
+/* ============================================================
+   NEW FEATURES: Dark mode, Chatbot, Visit counter, Language
+   ============================================================ */
+
+/* ---- Dark mode ---- (see the explanation next to html[data-theme="dark"] below) */
+/* DARK MODE: when JavaScript sets data-theme="dark" on <html>, these variables replace the light colours,
+      so the whole site changes theme without editing any other rule. */
+html[data-theme="dark"] {
+  --ink: #e8eef5;
+  --muted: #9aabbd;
+  --line: #2a3a4f;
+  --page: #0f1724;
+  --white: #1a2535;
+  --navy: #152238;
+  --blue: #5b9bd5;
+  --blue-light: #1e2f45;
+  --green: #4caf82;
+  --green-light: #1a3228;
+  --amber: #d4a017;
+  --amber-light: #3a2e12;
+  --red: #e57373;
+  --red-light: #3a1f1f;
+  --gold: #e5ad3d;
+  --gold-deep: #f0c45a;
+  --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+  --text-soft: #9aabbd;
+  --text-faint: #6b7c90;
+  --forest: #4caf82;
+  --forest-tint: #1a3228;
+  --slate: #7a8fa8;
+  --rust: #e57373;
+  --rust-tint: #3a1f1f;
+  --paper-dim: #152238;
+  --gray: #6b7c90;
+  --on-dark: #ffffff;
+  --navy-text: #e8eef5;
+}
+
+html[data-theme="dark"] body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .team-card,
+html[data-theme="dark"] .radio-card,
+html[data-theme="dark"] .cc-modal {
+  background: var(--white);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .input {
+  background: #121c2a;
+  border-color: #2a3a4f;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.2);
+}
+
+html[data-theme="dark"] th {
+  background: #152238;
+}
+
+html[data-theme="dark"] tr:hover td {
+  background: #1e2a3a;
+}
+
+html[data-theme="dark"] .row-item:hover {
+  background: #1e2a3a;
+}
+
+html[data-theme="dark"] .sidebar {
+  background: #0c1420;
+}
+
+html[data-theme="dark"] .split-art {
+  background: #0c1420;
+}
+
+html[data-theme="dark"] .split-form {
+  background: var(--white);
+}
+
+html[data-theme="dark"] .btn-outline {
+  background: transparent;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .upload-box {
+  background: #121c2a;
+  border-color: #2a3a4f;
+}
+
+/* Buttons / active tabs that are filled with --navy: in dark mode navy is almost the same as the card colour,
+   so they would disappear. Use a clear blue instead (text stays white via --on-dark). */
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .tab.active {
+  background: #2f6fbd;
+  border-color: #2f6fbd;
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+  background: #3b7dc4;
+  border-color: #3b7dc4;
+}
+
+/* Avatars and number badges have BRIGHT fill colours in dark mode, so white text is hard to read on them.
+   Use the dark page colour for their text instead. */
+html[data-theme="dark"] .avatar,
+html[data-theme="dark"] .badge-count {
+  color: #0f1724;
+}
+
+html[data-theme="dark"] .pill-closed {
+  background: #2a3a4f;
+  color: var(--muted);
+}
+
+/* ---- Theme / language / counter controls (top-right floating bar) ---- */
+.cc-controls {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+
+.cc-controls button,
+.cc-controls select {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+
+.cc-controls button:hover,
+.cc-controls select:hover {
+  background: var(--page);
+}
+
+.cc-controls .cc-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.cc-controls .cc-visit {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 6px;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.cc-controls .cc-visit b {
+  color: var(--gold-deep);
+}
+
+html[data-theme="dark"] .cc-controls {
+  background: #1a2535;
+  border-color: #2a3a4f;
+}
+
+/* ---- Floating chatbot ---- */
+.cc-chat-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 8500;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #30230d;
+  border: 0;
+  box-shadow: 0 6px 20px rgba(229, 173, 61, 0.45);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cc-chat-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 24px rgba(229, 173, 61, 0.55);
+}
+
+.cc-chat-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+.cc-chat-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 22px;
+  z-index: 8600;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  height: 460px;
+  max-height: calc(100vh - 120px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.96);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.cc-chat-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.cc-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--navy);
+  color: #edf4fb;
+}
+
+.cc-chat-head b {
+  flex: 1;
+  font-size: 15px;
+}
+
+.cc-chat-head button {
+  background: transparent;
+  border: 0;
+  color: #c0d0e2;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+.cc-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--page);
+}
+
+.cc-chat-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.cc-chat-msg.bot {
+  align-self: flex-start;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+}
+
+.cc-chat-msg.user {
+  align-self: flex-end;
+  background: var(--navy);
+  color: #edf4fb;
+  border-bottom-right-radius: 4px;
+}
+
+.cc-chat-msg .cc-faq-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.cc-chat-msg .cc-faq-btn:hover {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+.cc-chat-foot {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+
+.cc-chat-foot input {
+  flex: 1;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13.5px;
+  background: var(--page);
+  color: var(--ink);
+  outline: none;
+}
+
+.cc-chat-foot input:focus {
+  border-color: var(--blue);
+}
+
+.cc-chat-foot button {
+  min-width: 40px;
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #30230d;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .cc-chat-panel {
+  background: #1a2535;
+  border-color: #2a3a4f;
+}
+
+html[data-theme="dark"] .cc-chat-body {
+  background: #0f1724;
+}
+
+html[data-theme="dark"] .cc-chat-msg.bot {
+  background: #1a2535;
+  border-color: #2a3a4f;
+}
+
+html[data-theme="dark"] .cc-chat-foot {
+  background: #1a2535;
+  border-color: #2a3a4f;
+}
+
+html[data-theme="dark"] .cc-chat-foot input {
+  background: #121c2a;
+  border-color: #2a3a4f;
+}
+
+/* Responsive tweaks for controls — superseded by enhanced section below */
+@media (max-width: 900px) {
+  .cc-controls {
+    top: 10px;
+    right: 10px;
+    left: auto;
+  }
+}
+
+/* ============================================================
+   ENHANCED RESPONSIVE DESIGN
+   Mobile, tablet, laptop, desktop — consistent & usable
+   ============================================================ */
+
+/* Prevent horizontal scroll on all viewports */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Safer touch targets */
+@media (pointer: coarse) {
+  .btn, .nav a, .link-btn, .cc-controls button, .cc-controls select {
+    min-height: 44px;
+  }
+  .nav a {
+    padding: 12px 14px;
+  }
+}
+
+/* ---- Tablet landscape / small laptop (901px – 1100px) ---- */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .sidebar {
+    width: 200px;
+    flex: 0 0 200px;
+    padding: 18px 12px;
+  }
+
+  .main {
+    padding: 28px 22px;
+  }
+
+  .stat {
+    min-width: 120px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .split-art {
+    padding: 36px 6%;
+  }
+
+  .split-form {
+    flex-basis: 46%;
+    min-width: 320px;
+    padding: 36px 28px;
+  }
+}
+
+/* ---- Phones & tablets in portrait / narrow (≤900px) ---- */
+@media (max-width: 900px) {
+  /* Sidebar becomes top bar */
+  .shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex: none;
+    padding: 12px 14px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .sidebar .brand {
+    margin-bottom: 8px;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    padding-bottom: 4px;
+    margin: 0 -4px;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+    min-width: max-content;
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 10px 12px;
+    min-height: 40px;
+  }
+
+  .nav a span {
+    display: inline;
+  }
+
+  .side-foot {
+    display: none;
+  }
+
+  .main {
+    padding: 20px 14px 100px; /* extra bottom for floating controls + chat */
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Stats: 2-column grid */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    min-width: 0;
+    flex: none;
+  }
+
+  /* Single odd item spans full width if needed */
+  .stat-row .stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Cards and sections */
+  .card-pad {
+    padding: 14px;
+  }
+
+  .topline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .topline-actions {
+    width: 100%;
+  }
+
+  .topline-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Login / split layout */
+  .split {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .split-art {
+    min-height: auto;
+    padding: 28px 20px 36px;
+  }
+
+  .split-art h1 {
+    margin-top: 28px;
+    font-size: 24px;
+  }
+
+  .split-form {
+    min-width: 0;
+    width: 100%;
+    padding: 28px 20px 80px;
+  }
+
+  .form-card {
+    max-width: 100%;
+  }
+
+  /* List rows stack on small screens */
+  .row-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px 10px;
+    padding: 12px 2px;
+  }
+
+  .rid {
+    width: auto;
+    order: 1;
+  }
+
+  .rtitle {
+    min-width: calc(100% - 120px);
+    order: 2;
+    flex: 1 1 auto;
+  }
+
+  .row-item .pill {
+    order: 3;
+  }
+
+  .rcat,
+  .rdate {
+    width: auto;
+    order: 4;
+  }
+
+  /* Filter bars full width */
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-bar > * {
+    width: 100%;
+  }
+
+  /* Floating controls — stay top, content padded so nothing is covered */
+  .cc-controls {
+    top: 10px;
+    right: 10px;
+    left: auto;
+    max-width: calc(100vw - 20px);
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    padding: 6px 10px;
+  }
+
+  /* Push main content below sticky header + controls */
+  .main {
+    padding-top: 16px;
+  }
+
+  /* Login page: leave room at top for controls */
+  .split-form {
+    padding-top: 56px;
+  }
+
+  .cc-chat-btn {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .cc-chat-panel {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: 80px;
+    max-height: 55vh;
+  }
+
+  /* Tables: allow horizontal scroll inside card */
+  .card {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 520px;
+  }
+
+  /* Grid helpers */
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* ---- Small phones (≤480px) ---- */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-tag {
+    font-size: 10px;
+  }
+
+  .nav a {
+    font-size: 12px;
+    padding: 9px 10px;
+    gap: 6px;
+  }
+
+  .nav a svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .main {
+    padding: 16px 12px 110px;
+  }
+
+  .stat-row {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px;
+  }
+
+  .stat .num {
+    font-size: 22px;
+  }
+
+  .split-art h1 {
+    font-size: 22px;
+  }
+
+  .split-art {
+    padding: 24px 16px 28px;
+  }
+
+  .split-form {
+    padding: 24px 16px 90px;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+
+  /* On very small screens, prefer icons + short labels if space is tight */
+  .cc-controls {
+    font-size: 12px;
+    gap: 4px;
+    padding: 6px 8px;
+  }
+
+  .cc-controls .cc-visit {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+}
+
+/* ---- Desktop / laptop refinements (≥1025px) ---- */
+@media (min-width: 1025px) {
+  .main {
+    padding: 32px 40px;
+  }
+
+  .stat {
+    min-width: 140px;
+  }
+}
+
+/* Ensure fixed elements don't cause overflow */
+.cc-controls,
+.cc-chat-btn,
+.cc-chat-panel {
+  max-width: calc(100vw - 24px);
+}
+
+/* Focus visibility for keyboard / accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Phones: on the login page the floating bar sat on top of the logo, so push the left panel down a little. */
+@media (max-width: 900px) {
+  .split-art {
+    padding-top: 72px;
+  }
+}
+
+/* Avatars filled with the gold colour: white initials were hard to read in light mode, so use dark text. */
+.avatar[style*="--gold"] {
+  color: #243447;
+}
+
+
+/* ---- Theme / visits / language controls INSIDE the sidebar (desktop + tablet, >= 901px) ----
+   script.js moves the bar into the sidebar and adds the class "in-sidebar".
+   Here it stops floating (position: static) and is styled for the dark-blue sidebar:
+   row 1 = theme button + visit counter, row 2 = language drop-down. On phones the old floating style is kept. */
+@media (min-width: 901px) {
+  html .cc-controls.in-sidebar,
+  html[data-theme="dark"] .cc-controls.in-sidebar {
+    position: static;
+    z-index: auto;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    max-width: none;
+    margin: 22px 0 0;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+    color: #dce7f4;
+  }
+
+  .cc-controls.in-sidebar button,
+  .cc-controls.in-sidebar select {
+    color: #ffffff;
+  }
+
+  .cc-controls.in-sidebar button:hover,
+  .cc-controls.in-sidebar select:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .cc-controls.in-sidebar .cc-visit {
+    color: #b8c7d9;
+    border: 0;
+    padding: 0 4px;
+  }
+
+  .cc-controls.in-sidebar .cc-visit b {
+    color: var(--gold);                 /* gold-deep is too dark on the navy sidebar */
+  }
+
+  /* language drop-down takes the whole second row */
+  .cc-controls.in-sidebar select {
+    flex: 1 1 100%;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 6px 8px;
+  }
+
+  /* the opened list of languages must stay readable (the closed box is see-through, the list is not) */
+  .cc-controls.in-sidebar select option {
+    background: #ffffff;
+    color: #243447;
+  }
+
+  html[data-theme="dark"] .cc-controls.in-sidebar select option {
+    background: #1a2535;
+    color: #e8eef5;
+  }
+}

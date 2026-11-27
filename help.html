@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  FILE: help.html
+  HELP CENTER: how-to steps, FAQ and a contact form.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Help Center · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Student Portal) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Student Portal</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <a href="submit-complaint.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M6 3h6l3 3v11H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9v5M7.5 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Submit Complaint</span></a>
+      <a href="my-complaints.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="5.5" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="4" cy="14.5" r="1" fill="currentColor"/></svg><span>My Complaints</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="notifications.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M5 14.5V9a5 5 0 0110 0v5.5l1.3 1.5H3.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17a2 2 0 004 0" stroke="currentColor" stroke-width="1.6"/></svg><span>Notifications</span><span class="badge-count">3</span></a>
+      <a href="help.html" class="active"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M7.8 8a2.2 2.2 0 014.2.8c0 1.6-2 1.6-2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r=".9" fill="currentColor"/></svg><span>Help Center</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar">AK</span>
+      <div><div class="side-foot-name">Aisha Khan</div><div class="side-foot-role">Student</div></div>
+      <a class="switch small" href="admin/dashboard.html" title="Switch to staff workspace">Staff view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <main class="main"><div class="topline"><div><h1 style="font-size:26px;">Help Center</h1><p>Answers to common questions, or send us a message.</p></div></div>
+<!-- HOW-TO section. id="how-to" lets other pages link straight here (help.html#how-to) -->
+<div class="card card-pad" id="how-to"><h3>How to submit a complaint</h3>
+  <ul class="timeline" style="margin-top:12px;">
+    <li><b>Describe it</b><span class="ts">Give a short title, pick a category and location, and add what happened.</span></li>
+    <li><b>Add evidence</b><span class="ts">Attach photos or a PDF (up to 10 MB each) if they help.</span></li>
+    <li><b>Submit and track</b><span class="ts">You get a case ID right away and updates appear under My Complaints.</span></li>
+  </ul>
+</div>
+<!-- FAQ section. <details> + <summary> is built-in HTML: click the question to open/close the answer (no JavaScript needed) -->
+<div class="card card-pad faq" id="faq"><h3>Frequently asked questions</h3>
+  <details><summary>How do I submit a complaint?</summary><p>Open “Submit Complaint”, choose a category and location, describe the problem and press Submit. You get a case ID straight away. You can also ask the CampusCare Assistant (chat button) for a step-by-step walkthrough.</p></details>
+  <details><summary>How do I track a complaint?</summary><p>Use “Track a complaint” on the dashboard with your case ID, or open “My Complaints” to see everything you filed. Status updates appear automatically.</p></details>
+  <details><summary>What does each status mean?</summary><p>Open: received, waiting for a team. In progress: a team is working on it. Resolved: fixed. Closed: finished and filed.</p></details>
+  <details><summary>What does Urgent priority do?</summary><p>Urgent is for safety hazards or critical situations. The service admin is notified immediately so the right team can act fast.</p></details>
+  <details><summary>Can I change the language or theme?</summary><p>Yes. Use the controls in the top-right corner to switch between Light / Dark mode and languages (English, Hindi, Kannada, Tamil). Your preference is saved on this device.</p></details>
+  <details><summary>What is the visit counter?</summary><p>The counter in the top-right shows how many times this browser has opened CampusCare pages. Hover it to see a friendly rank (New visitor → Campus legend).</p></details>
+</div>
+<!-- CONTACT FORM. JS checks the message has at least 5 characters, then shows a "message sent" toast (no real e-mail) -->
+<div class="card card-pad" id="contact"><h3>Contact support</h3>
+  <p class="small">support@campuscare.edu · Mon–Fri, 9 AM–5 PM</p>
+  <form id="contactForm" novalidate>
+    <div class="field"><label for="helpMsg">Your message</label>
+    <textarea class="input" id="helpMsg" name="message" required minlength="5" placeholder="Describe how we can help…"></textarea></div>
+    <button class="btn btn-gold" type="submit">Send message</button>
+  </form>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="js/data.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

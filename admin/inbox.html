@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  FILE: admin/inbox.html
+  ADMIN INBOX: table of all complaints with search + filters (status, category, team, priority).
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Complaint Inbox · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Admin Workspace) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Admin Workspace</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="inbox.html" class="active"><svg viewBox="0 0 20 20" fill="none"><path d="M3 11l1.6-6.4A1.5 1.5 0 016 3.5h8a1.5 1.5 0 011.4 1.1L17 11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 11h4.3l1 2h3.4l1-2H17v4.5A1.5 1.5 0 0115.5 17h-11A1.5 1.5 0 013 15.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Complaint Inbox</span><span class="badge-count">128</span></a>
+      <a href="inbox.html?view=mine" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="8.3" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-3 2.4-5 5.3-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.5 12.3l1.7 1.7 3-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Assigned to me</span></a>
+      <a href="teams.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8" r="2.1" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M12.5 12.7c2 .2 3.5 1.5 3.5 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Teams</span></a>
+      <a href="analytics.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M4 16.5V11M9 16.5V5M14 16.5v-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Analytics</span></a>
+      <a href="settings.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5v1.6M10 14.9v1.6M16.5 10h-1.6M5.1 10H3.5M14.6 5.4l-1.1 1.1M6.5 13.5l-1.1 1.1M14.6 14.6l-1.1-1.1M6.5 6.5L5.4 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Settings</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar" style="background:var(--slate);">JL</span>
+      <div><div class="side-foot-name">Jordan Lee</div><div class="side-foot-role">Service Admin</div></div>
+      <a class="switch small" href="../dashboard.html" title="Switch to student portal">Student view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <main class="main"><div class="topline">
+  <div><h1 style="font-size:26px;">Complaint inbox</h1><p>Review, prioritise and route incoming reports.</p></div>
+</div>
+<!-- FILTER BAR: search + 4 drop-downs (status, category, team, priority). A row must match ALL of them to stay visible (initInbox) -->
+<div class="filter-bar">
+  <div class="input-icon" style="flex:1; min-width:220px;"><svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input class="input" id="searchBox" aria-label="Search" placeholder="Search complaints…"></div>
+  <select class="input" id="statusFilter" aria-label="Status"><option value="all">All active statuses</option><option value="Open">Open</option><option value="In progress">In progress</option></select>
+  <select class="input" id="catFilter" aria-label="Category"><option value="all">All categories</option><option value="Facilities">Facilities</option><option value="Maintenance">Maintenance</option><option value="Housekeeping">Housekeeping</option><option value="IT &amp; Network">IT &amp; Network</option><option value="Hostel">Hostel</option><option value="Mess &amp; Food">Mess &amp; Food</option><option value="Academics">Academics</option><option value="Security">Security</option></select>
+  <select class="input" id="teamFilter" aria-label="Team"><option value="all">All teams</option><option>Facilities Office</option><option>IT Services</option><option>Hostel Management</option><option>Student Affairs</option></select>
+  <select class="input" id="prioFilter" aria-label="Priority"><option value="all">All priorities</option><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option></select>
+</div>
+<div class="card">
+  <div class="topline" style="padding:16px 18px 0; margin-bottom:6px;">
+    <b class="small" style="color:var(--ink); font-size:14px;">128 active complaints</b>
+  </div>
+  <div style="overflow-x:auto;">
+  <!-- COMPLAINT TABLE. JS adds the complaints students submitted at the top of <tbody> -->
+  <table id="complaintTable">
+    <!-- "Select all" checkbox: ticks all rows that are currently visible -->
+    <thead><tr><th><input type="checkbox" id="selectAll" aria-label="Select all"></th><th>Case ID</th><th>Complaint</th><th>Category</th><th>Priority</th><th>Submitted</th><th>Assignee</th><th>SLA</th><th>Status</th></tr></thead>
+    <tbody>
+      <!-- Each <tr> has data-team="..." - JS reads it for the team filter. The link in the Case ID column opens case-detail.html -->
+      <tr data-case="CC-2024-0187" data-team="Facilities Office">
+        <td><input type="checkbox" aria-label="Select CC-2024-0187"></td><td class="case-link"><a href="case-detail.html?id=CC-2024-0187">CC-2024-0187</a></td><td>Water leaking from ceiling in Hostel C</td><td>Maintenance</td><td><span class="pill pill-urgent">Urgent</span></td><td>May 18, 09:24 AM</td>
+        <td><span class="avatar" style="width:26px; height:26px; font-size:11px; background:var(--slate);" title="Marcus Reed">MR</span></td><td>01h 12m</td><td><span class="pill pill-progress">In progress</span></td>
+      </tr>
+      <tr data-case="CC-2024-0150" data-team="Facilities Office">
+        <td><input type="checkbox" aria-label="Select CC-2024-0150"></td><td class="case-link"><a href="case-detail.html?id=CC-2024-0150">CC-2024-0150</a></td><td>Drainage block near Hostel C washroom</td><td>Maintenance</td><td><span class="pill pill-open">Medium</span></td><td>May 18, 08:50 AM</td>
+        <td><span class="avatar" style="width:26px; height:26px; font-size:11px; background:var(--slate);" title="Marcus Reed">MR</span></td><td>06h 30m</td><td><span class="pill pill-progress">In progress</span></td>
+      </tr>
+      <tr data-case="CC-2024-0142" data-team="Facilities Office">
+        <td><input type="checkbox" aria-label="Select CC-2024-0142"></td><td class="case-link"><a href="case-detail.html?id=CC-2024-0142">CC-2024-0142</a></td><td>Library AC not working</td><td>Facilities</td><td><span class="pill pill-open">Medium</span></td><td>May 18, 08:32 AM</td>
+        <td><span class="avatar" style="width:26px; height:26px; font-size:11px; background:var(--forest);" title="Priya Menon">PM</span></td><td>03h 45m</td><td><span class="pill pill-progress">In progress</span></td>
+      </tr>
+      <tr data-case="CC-2024-0131" data-team="IT Services">
+        <td><input type="checkbox" aria-label="Select CC-2024-0131"></td><td class="case-link"><a href="case-detail.html?id=CC-2024-0131">CC-2024-0131</a></td><td>Wi-Fi not working in Block B</td><td>IT &amp; Network</td><td><span class="pill pill-open">Medium</span></td><td>May 12, 04:15 PM</td>
+        <td><span class="avatar" style="width:26px; height:26px; font-size:11px; background:var(--rust);" title="Anil Kumar">AK</span></td><td>05h 20m</td><td><span class="pill pill-progress">In progress</span></td>
+      </tr>
+      <tr data-case="CC-2024-0128" data-team="Student Affairs">
+        <td><input type="checkbox" aria-label="Select CC-2024-0128"></td><td class="case-link"><a href="case-detail.html?id=CC-2024-0128">CC-2024-0128</a></td><td>Safety concern near Parking Lot 3</td><td>Security</td><td><span class="pill pill-urgent">Urgent</span></td><td>May 10, 03:12 PM</td>
+        <td><span class="avatar" style="width:26px; height:26px; font-size:11px; background:var(--gold);" title="Jordan Lee">JL</span></td><td>02h 40m</td><td><span class="pill pill-open">Open</span></td>
+      </tr>
+      <tr data-case="CC-2024-0126" data-team="Facilities Office">
+        <td><input type="checkbox" aria-label="Select CC-2024-0126"></td><td class="case-link"><a href="case-detail.html?id=CC-2024-0126">CC-2024-0126</a></td><td>Street light not working near Gate 2</td><td>Maintenance</td><td><span class="pill pill-closed">Low</span></td><td>May 10, 11:07 AM</td>
+        <td><span class="avatar" style="width:26px; height:26px; font-size:11px; background:var(--gold);" title="Jordan Lee">JL</span></td><td>10h 35m</td><td><span class="pill pill-open">Open</span></td>
+      </tr>
+      <tr data-case="CC-2024-0122" data-team="Facilities Office">
+        <td><input type="checkbox" aria-label="Select CC-2024-0122"></td><td class="case-link"><a href="case-detail.html?id=CC-2024-0122">CC-2024-0122</a></td><td>AC not cooling in Classroom 204</td><td>Facilities</td><td><span class="pill pill-open">Medium</span></td><td>May 09, 03:22 PM</td>
+        <td><span class="avatar" style="width:26px; height:26px; font-size:11px; background:var(--slate);" title="Marcus Reed">MR</span></td><td>02h 10m</td><td><span class="pill pill-open">Open</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="topline" style="padding:14px 18px; align-items:center;">
+    <p class="small muted">Showing 1 to 7 of 128 complaints</p>
+  </div>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="../js/data.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/animations.js"></script>
+</body>
+</html>

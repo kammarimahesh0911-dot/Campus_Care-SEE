@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  FILE: admin/analytics.html
+  ADMIN ANALYTICS ("Service insights"): charts and tables about complaint trends.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Service Insights · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Admin Workspace) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Admin Workspace</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="inbox.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3 11l1.6-6.4A1.5 1.5 0 016 3.5h8a1.5 1.5 0 011.4 1.1L17 11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 11h4.3l1 2h3.4l1-2H17v4.5A1.5 1.5 0 0115.5 17h-11A1.5 1.5 0 013 15.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Complaint Inbox</span><span class="badge-count">128</span></a>
+      <a href="inbox.html?view=mine" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="8.3" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-3 2.4-5 5.3-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.5 12.3l1.7 1.7 3-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Assigned to me</span></a>
+      <a href="teams.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8" r="2.1" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M12.5 12.7c2 .2 3.5 1.5 3.5 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Teams</span></a>
+      <a href="analytics.html" class="active"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16.5V11M9 16.5V5M14 16.5v-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Analytics</span></a>
+      <a href="settings.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5v1.6M10 14.9v1.6M16.5 10h-1.6M5.1 10H3.5M14.6 5.4l-1.1 1.1M6.5 13.5l-1.1 1.1M14.6 14.6l-1.1-1.1M6.5 6.5L5.4 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Settings</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar" style="background:var(--slate);">JL</span>
+      <div><div class="side-foot-name">Jordan Lee</div><div class="side-foot-role">Service Admin</div></div>
+      <a class="switch small" href="../dashboard.html" title="Switch to student portal">Student view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <!-- Title row. "Download report" exports the stat cards and all tables as one CSV file -->
+  <main class="main"><div class="topline">
+  <div><h1 style="font-size:26px;">Service insights</h1><p>Understand complaint trends and improve the campus experience.</p></div>
+  <div class="topline-actions">
+    <select class="input" style="width:auto;" aria-label="Date range"><option>Apr 01 – May 19, 2024</option></select>
+    <button class="btn btn-outline" id="downloadReportBtn" type="button"><svg viewBox="0 0 20 20" fill="none" width="15" height="15"><path d="M10 3v9M6.5 9L10 12.5 13.5 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14v1.5A1.5 1.5 0 005.5 17h9a1.5 1.5 0 001.5-1.5V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Download report</button>
+  </div>
+</div>
+<!-- Summary numbers for the selected period (sample values) -->
+<div class="stat-row"><div class="stat tone-gold"><div class="num">364</div><div class="label">Submitted</div></div><div class="stat tone-forest"><div class="num">71%</div><div class="label">Resolved</div></div><div class="stat tone-amber"><div class="num">2.8 days</div><div class="label">Avg. resolution time</div></div><div class="stat tone-slate"><div class="num">89%</div><div class="label">SLA compliance</div></div></div>
+<div class="grid-2">
+  <div class="card card-pad" style="margin-bottom:18px;">
+    <!-- BAR + LINE CHART in SVG: <rect> = bars (resolved), <polyline> = line (submitted). Values are hand-drawn sample data -->
+    <h3 style="font-size:15px; margin-bottom:14px;">Complaint trend (weekly)</h3>
+    <svg viewBox="0 0 560 200" width="100%" height="200" role="img" aria-label="Weekly submitted and resolved complaints">
+      <line x1="30" y1="10" x2="30" y2="165" stroke="var(--line)"/><line x1="30" y1="165" x2="550" y2="165" stroke="var(--line)"/>
+      <g fill="var(--forest-tint)" stroke="var(--forest)"><rect x="45" y="102" width="16" height="63"/><rect x="115" y="104" width="16" height="61"/><rect x="185" y="85" width="16" height="80"/><rect x="255" y="81" width="16" height="84"/><rect x="325" y="79" width="16" height="86"/><rect x="395" y="85" width="16" height="80"/><rect x="465" y="77" width="16" height="88"/></g>
+      <polyline fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="53,68 123,85 193,50 263,39 333,45 403,56 473,47"/><circle cx="53" cy="68" r="3" fill="var(--gold)"/><text x="53" y="60" text-anchor="middle" font-size="11" fill="var(--text-soft)">46</text><text x="53" y="182" text-anchor="middle" font-size="11" fill="var(--text-soft)">Apr 01</text><circle cx="123" cy="85" r="3" fill="var(--gold)"/><text x="123" y="77" text-anchor="middle" font-size="11" fill="var(--text-soft)">38</text><text x="123" y="182" text-anchor="middle" font-size="11" fill="var(--text-soft)">Apr 08</text><circle cx="193" cy="50" r="3" fill="var(--gold)"/><text x="193" y="42" text-anchor="middle" font-size="11" fill="var(--text-soft)">55</text><text x="193" y="182" text-anchor="middle" font-size="11" fill="var(--text-soft)">Apr 15</text><circle cx="263" cy="39" r="3" fill="var(--gold)"/><text x="263" y="31" text-anchor="middle" font-size="11" fill="var(--text-soft)">60</text><text x="263" y="182" text-anchor="middle" font-size="11" fill="var(--text-soft)">Apr 22</text><circle cx="333" cy="45" r="3" fill="var(--gold)"/><text x="333" y="37" text-anchor="middle" font-size="11" fill="var(--text-soft)">57</text><text x="333" y="182" text-anchor="middle" font-size="11" fill="var(--text-soft)">Apr 29</text><circle cx="403" cy="56" r="3" fill="var(--gold)"/><text x="403" y="48" text-anchor="middle" font-size="11" fill="var(--text-soft)">52</text><text x="403" y="182" text-anchor="middle" font-size="11" fill="var(--text-soft)">May 06</text><circle cx="473" cy="47" r="3" fill="var(--gold)"/><text x="473" y="39" text-anchor="middle" font-size="11" fill="var(--text-soft)">56</text><text x="473" y="182" text-anchor="middle" font-size="11" fill="var(--text-soft)">May 13</text>
+    </svg>
+    <div class="topline small muted" style="margin-top:2px;"><span><span style="display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%;margin-right:5px;"></span>Submitted (364)</span><span><span style="display:inline-block;width:8px;height:8px;background:var(--forest-tint);border:1px solid var(--forest);margin-right:5px;"></span>Resolved (258)</span></div>
+  </div>
+  <div class="card card-pad" style="margin-bottom:18px;">
+    <!-- Horizontal bars - the width of each coloured bar is its percentage -->
+    <h3 style="font-size:15px; margin-bottom:14px;">Top complaint categories</h3>
+    <div style="display:flex; flex-direction:column; gap:12px;"><div><div class="topline small" style="margin:0 0 4px;"><span>Facilities &amp; Maintenance</span><span class="muted">132</span></div><div class="bar"><span style="width:82%;"></span></div></div><div><div class="topline small" style="margin:0 0 4px;"><span>IT &amp; Network</span><span class="muted">86</span></div><div class="bar"><span style="width:53%; background:var(--slate);"></span></div></div><div><div class="topline small" style="margin:0 0 4px;"><span>Hostel</span><span class="muted">62</span></div><div class="bar"><span style="width:39%; background:var(--forest);"></span></div></div><div><div class="topline small" style="margin:0 0 4px;"><span>Academics</span><span class="muted">41</span></div><div class="bar"><span style="width:25%; background:var(--amber);"></span></div></div><div><div class="topline small" style="margin:0 0 4px;"><span>Other</span><span class="muted">43</span></div><div class="bar"><span style="width:27%; background:var(--gray);"></span></div></div></div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card card-pad">
+    <!-- DONUT CHART: three <circle> elements with stroke-dasharray = how much of the ring each status fills (71 + 17 + 12 = 100) -->
+    <h3 style="font-size:15px;">Resolution status</h3>
+    <div style="display:flex; align-items:center; gap:22px; margin-top:10px;">
+      <svg viewBox="0 0 42 42" width="120" height="120" role="img" aria-label="71% resolved, 17% in progress, 12% overdue">
+        <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="var(--forest)" stroke-width="6" stroke-dasharray="71 100" stroke-dashoffset="25"/>
+        <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="var(--amber)" stroke-width="6" stroke-dasharray="17 100" stroke-dashoffset="-46"/>
+        <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="var(--rust)" stroke-width="6" stroke-dasharray="12 100" stroke-dashoffset="-63"/>
+      </svg>
+      <table style="flex:1;"><thead><tr><th>Status</th><th>Count</th><th>%</th></tr></thead><tbody>
+        <tr><td><span class="pill pill-resolved">Resolved</span></td><td>258</td><td>71%</td></tr>
+        <tr><td><span class="pill pill-progress">In progress</span></td><td>62</td><td>17%</td></tr>
+        <tr><td><span class="pill pill-urgent">Overdue</span></td><td>44</td><td>12%</td></tr>
+        <tr><td><b>Total</b></td><td><b>364</b></td><td><b>100%</b></td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="card card-pad">
+    <!-- Table of campus locations with the most unresolved complaints -->
+    <div class="section-head"><h3>Locations needing attention</h3></div>
+    <table><thead><tr><th>Location</th><th>Submitted</th><th>Resolved</th><th>Overdue</th><th>SLA</th></tr></thead><tbody><tr><td>Library Building</td><td>48</td><td>28</td><td>8</td><td style="color:var(--rust);">75%</td></tr><tr><td>Hostel Block B</td><td>44</td><td>21</td><td>9</td><td style="color:var(--rust);">71%</td></tr><tr><td>Engineering Block</td><td>52</td><td>30</td><td>8</td><td style="color:var(--rust);">77%</td></tr><tr><td>Sports Complex</td><td>36</td><td>26</td><td>6</td><td style="color:var(--amber);">89%</td></tr><tr><td>Admin Block</td><td>28</td><td>24</td><td>2</td><td style="color:var(--forest);">96%</td></tr></tbody></table>
+  </div>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="../js/data.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/animations.js"></script>
+</body>
+</html>

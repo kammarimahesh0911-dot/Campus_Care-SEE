@@ -1,0 +1,132 @@
+<!doctype html>
+<!--
+  FILE: dashboard.html
+  STUDENT DASHBOARD: greeting, counters, recent complaints and the "Track a complaint" box.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Dashboard · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Student Portal) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Student Portal</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class="active"><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <a href="submit-complaint.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M6 3h6l3 3v11H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9v5M7.5 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Submit Complaint</span></a>
+      <a href="my-complaints.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="5.5" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="4" cy="14.5" r="1" fill="currentColor"/></svg><span>My Complaints</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="notifications.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M5 14.5V9a5 5 0 0110 0v5.5l1.3 1.5H3.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17a2 2 0 004 0" stroke="currentColor" stroke-width="1.6"/></svg><span>Notifications</span><span class="badge-count">3</span></a>
+      <a href="help.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M7.8 8a2.2 2.2 0 014.2.8c0 1.6-2 1.6-2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r=".9" fill="currentColor"/></svg><span>Help Center</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar">AK</span>
+      <div><div class="side-foot-name">Aisha Khan</div><div class="side-foot-role">Student</div></div>
+      <a class="switch small" href="admin/dashboard.html" title="Switch to staff workspace">Staff view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <!-- Page title row. The greeting text is changed by JavaScript based on the time of day (initStudentDashboard) -->
+  <main class="main"><div class="topline">
+  <div>
+    <h1 style="font-size:26px;">Good morning, Aisha</h1>
+    <p>Here's an overview of your campus requests.</p>
+  </div>
+  <div class="topline-actions">
+    <a class="btn btn-gold" href="submit-complaint.html"><svg viewBox="0 0 20 20" fill="none" width="15" height="15"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Submit a complaint</a>
+  </div>
+</div>
+
+<!-- STAT CARDS: Total / Open / In progress / Resolved counters (JS adds the complaints submitted in this browser) -->
+<div class="stat-row">
+  <div class="stat tone-gold"><div class="num">8</div><div class="label">Total complaints</div></div><div class="stat tone-slate"><div class="num">0</div><div class="label">Open</div></div><div class="stat tone-amber"><div class="num">4</div><div class="label">In progress</div></div><div class="stat tone-forest"><div class="num">3</div><div class="label">Resolved</div></div><div class="stat tone-slate"><div class="num">1</div><div class="label">Closed</div></div>
+</div>
+
+<!-- Two-column grid: left = recent complaints, right = tracking box + help links -->
+<div class="grid-2">
+  <div class="card card-pad">
+    <div class="section-head"><h3>Recent complaints</h3><a class="link" href="my-complaints.html">View all 8</a></div>
+    <!--
+      RECENT COMPLAINTS. Each .row-item is a clickable link to complaint-detail.html?id=...
+        The ?id=... part tells the detail page WHICH case to load.
+        The pill shows the status (class pill-progress = In progress)
+    -->
+    <div class="rows"><a class="row-item" href="complaint-detail.html?id=CC-2024-0187" data-case="CC-2024-0187">
+        <div class="rid">CC-2024-0187</div>
+        <div class="rtitle">Water leaking from ceiling in Hostel C<div class="rmeta">Maintenance</div></div>
+        <span class="pill pill-progress">In progress</span>
+        <div class="rdate">May 18, 2024</div>
+      </a><a class="row-item" href="complaint-detail.html?id=CC-2024-0150" data-case="CC-2024-0150">
+        <div class="rid">CC-2024-0150</div>
+        <div class="rtitle">Drainage block near Hostel C washroom<div class="rmeta">Maintenance</div></div>
+        <span class="pill pill-progress">In progress</span>
+        <div class="rdate">May 18, 2024</div>
+      </a><a class="row-item" href="complaint-detail.html?id=CC-2024-0142" data-case="CC-2024-0142">
+        <div class="rid">CC-2024-0142</div>
+        <div class="rtitle">Library AC not working<div class="rmeta">Facilities</div></div>
+        <span class="pill pill-progress">In progress</span>
+        <div class="rdate">May 18, 2024</div>
+      </a></div>
+  </div>
+
+  <div>
+    <div class="card card-pad" style="margin-bottom:18px;">
+      <h3 style="font-size:15px;">Track a complaint</h3>
+      <p class="small muted" style="margin-top:-4px;">Enter your case ID to view the latest status.</p>
+      <!-- TRACK FORM: student types a Case ID. JS checks the format (CC-YYYY-NNNN) and that the case exists, then opens its detail page -->
+      <form id="trackForm" action="complaint-detail.html" method="get" novalidate>
+        <div class="input-icon" style="margin-bottom:10px;"><svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input class="input" id="trackId" name="id" aria-label="Case ID" autocomplete="off" placeholder="Enter Case ID (e.g. CC-2024-0142)">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Track complaint</button>
+      </form>
+    </div>
+
+    <div class="card card-pad">
+      <!-- Shortcut to the help page -->
+      <h3 style="font-size:15px;">Support resources</h3>
+      <div class="rows">
+        <a class="row-item" href="help.html#how-to" style="padding-left:0; padding-right:0;"><span class="rtitle">How to submit a complaint</span><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="row-item" href="help.html#faq" style="padding-left:0; padding-right:0;"><span class="rtitle">FAQs</span><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="row-item" href="help.html#contact" style="padding-left:0; padding-right:0;"><span class="rtitle">Contact support</span><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="js/data.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

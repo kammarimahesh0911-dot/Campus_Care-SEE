@@ -1,0 +1,185 @@
+<!doctype html>
+<!--
+  FILE: submit-complaint.html
+  SUBMIT COMPLAINT: the form a student fills to report a campus problem.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Submit a Complaint · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Student Portal) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Student Portal</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <a href="submit-complaint.html" class="active"><svg viewBox="0 0 20 20" fill="none"><path d="M6 3h6l3 3v11H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 9v5M7.5 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Submit Complaint</span></a>
+      <a href="my-complaints.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="5.5" r="1" fill="currentColor"/><circle cx="4" cy="10" r="1" fill="currentColor"/><circle cx="4" cy="14.5" r="1" fill="currentColor"/></svg><span>My Complaints</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="notifications.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M5 14.5V9a5 5 0 0110 0v5.5l1.3 1.5H3.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17a2 2 0 004 0" stroke="currentColor" stroke-width="1.6"/></svg><span>Notifications</span><span class="badge-count">3</span></a>
+      <a href="help.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M7.8 8a2.2 2.2 0 014.2.8c0 1.6-2 1.6-2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r=".9" fill="currentColor"/></svg><span>Help Center</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar">AK</span>
+      <div><div class="side-foot-name">Aisha Khan</div><div class="side-foot-role">Student</div></div>
+      <a class="switch small" href="admin/dashboard.html" title="Switch to staff workspace">Staff view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <main class="main"><p class="small muted" style="margin-bottom:4px;"><a href="dashboard.html" style="color:var(--text-soft);">Student portal</a> / Submit a complaint</p>
+<h1 style="font-size:26px;">Tell us what happened</h1>
+<p class="muted" style="margin-top:-6px; margin-bottom:22px;">Share the details so the right campus team can help.</p>
+
+<!--
+  COMPLAINT FORM (handled by initSubmitComplaint in script.js).
+    JS validates every field, builds the complaint object, saves it in localStorage and redirects to My Complaints.
+-->
+<form id="complaintForm" class="grid-2" action="my-complaints.html" method="get">
+  <div class="card card-pad">
+      <div class="field">
+        <!-- Title: 5 to 100 characters -->
+        <label for="ctitle">Complaint title</label>
+        <input class="input" id="ctitle" name="ctitle" required minlength="5" maxlength="100" placeholder="e.g. Water leak near Hostel C laundry">
+      </div>
+
+      <div class="grid-2" style="gap:14px;">
+        <div class="field">
+          <label for="ccat">Category</label>
+          <!-- CATEGORY drop-down. The chosen category decides which team gets the complaint (see "route" in data.js) -->
+          <select class="input" id="ccat" name="ccat" required>
+            <option value="">Choose a category</option>
+            <option>Facilities</option>
+            <option>Maintenance</option>
+            <option>Housekeeping</option>
+            <option>IT &amp; Network</option>
+            <option>Hostel</option>
+            <option>Mess &amp; Food</option>
+            <option>Academics</option>
+            <option>Security</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cloc">Location</label>
+          <!-- LOCATION drop-down (same list as "locations" in data.js) -->
+          <select class="input" id="cloc" name="cloc" required>
+            <option value="">Select a location</option>
+            <option>Hostel C · Ground Floor</option>
+            <option>Hostel C · Washroom</option>
+            <option>Hostel C · Room C-15</option>
+            <option>Hostel 2</option>
+            <option>Central Library · Floor 2</option>
+            <option>Block B</option>
+            <option>Admin Block</option>
+            <option>Engineering Block · Room 204</option>
+            <option>Seminar Hall</option>
+            <option>Cafeteria</option>
+            <option>Sports Complex</option>
+            <option>Parking Lot 3</option>
+            <option>Gate 2</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:14px;">
+        <div class="field">
+          <label for="cdate">Incident date</label>
+          <!-- Incident date and time are optional. JS stops the user from choosing a future date -->
+          <input class="input" id="cdate" name="cdate" type="date">
+        </div>
+        <div class="field">
+          <label for="ctime">Incident time</label>
+          <input class="input" id="ctime" name="ctime" type="time">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cdesc">Description</label>
+        <!-- DESCRIPTION: 10 to 1000 characters. JS shows a live character counter below it -->
+        <textarea class="input" id="cdesc" name="cdesc" required minlength="10" maxlength="1000" placeholder="What happened, and since when? Include anything the team should know before visiting."></textarea>
+        <div class="hint" style="display:flex; justify-content:space-between;">
+          <span>Avoid sharing sensitive personal information — no passwords, ID numbers, or other confidential details.</span>
+          <span>Up to 1000 characters</span>
+        </div>
+      </div>
+
+      <div class="topline" style="margin-top:22px;">
+        <!-- SAVE DRAFT stores the unfinished form in localStorage. type="button" so it does NOT submit the form -->
+        <button type="button" id="saveDraft" class="btn btn-outline">Save draft</button>
+        <button type="submit" class="btn btn-gold">Submit complaint</button>
+      </div>
+  </div>
+
+  <div>
+    <div class="card card-pad" style="margin-bottom:18px;">
+      <h3 style="font-size:15px;">Add photos or files</h3>
+      <!-- FILE UPLOAD box. JS opens a hidden file picker when it is clicked and checks type (PNG/JPG/PDF) and size (10 MB) -->
+      <div class="upload-box">
+        <svg viewBox="0 0 20 20" fill="none" style="margin:0 auto 8px;" width="22" height="22"><path d="M10 13V5M6.5 8.5L10 5l3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14v1.5A1.5 1.5 0 005.5 17h9a1.5 1.5 0 001.5-1.5V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        Add photos or files<br><span class="small">PNG, JPG or PDF · up to 10 MB</span>
+      </div>
+    </div>
+
+    <div class="card card-pad" style="margin-bottom:18px;">
+      <!-- PRIORITY: radio buttons - only one can be chosen (same name="priority"). Urgent notifies the admin -->
+      <h3 style="font-size:15px;">Priority</h3>
+      <label class="radio-card">
+        <input type="radio" name="priority" value="Standard" checked>
+        <div><b>Standard</b><span>Suitable for general issues.</span></div>
+      </label>
+      <label class="radio-card">
+        <input type="radio" name="priority" value="Urgent">
+        <div><b>Urgent</b><span>For safety hazards or critical situations. We'll notify the team immediately.</span></div>
+      </label>
+    </div>
+
+    <div class="card card-pad">
+      <!-- Information card: explains the 3 stages after submitting (the last one is greyed out with class="pending") -->
+      <h3 style="font-size:15px;">What happens next?</h3>
+      <ul class="timeline" style="margin-top:12px;">
+        <li><b>Submitted</b><span class="ts">We receive your complaint and confirm it right away.</span></li>
+        <li><b>Assigned</b><span class="ts">The right team is assigned and starts working on it.</span></li>
+        <li class="pending"><b>Updated</b><span class="ts">You'll get updates until the issue is resolved.</span></li>
+      </ul>
+    </div>
+  </div>
+</form>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="js/data.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

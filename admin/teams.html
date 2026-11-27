@@ -1,0 +1,153 @@
+<!doctype html>
+<!--
+  FILE: admin/teams.html
+  ADMIN TEAMS & ROUTING: the service teams and the automatic routing rules.
+  Every page is plain HTML + CSS; the behaviour comes from js/script.js (loaded at the bottom).
+-->
+<html lang="en">
+<head>
+<!-- HEAD = information for the browser (not shown on the page itself) -->
+<!-- utf-8 lets the page show every character correctly (for example the dot symbol and Indian-language text) -->
+<meta charset="utf-8">
+<!-- viewport makes the page scale properly on phones and small screens -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the text that appears on the browser tab -->
+<title>Teams & Routing · CampusCare</title>
+<!-- styles.css = ALL the layout, colours and fonts.   animations.css = small motion effects (fade-in, hover) -->
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<!-- BODY = everything the user can see -->
+<!-- SHELL = the whole app layout: a fixed SIDEBAR on the left + the MAIN content area on the right -->
+<div class="shell">
+  <!-- SIDEBAR: logo, navigation menu and the user box at the bottom (Admin Workspace) -->
+  <div class="sidebar">
+    <!-- Logo (shield icon drawn with SVG) and the product name -->
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none"><path d="M16 3l11 4v8c0 7.2-4.7 12.7-11 14-6.3-1.3-11-6.8-11-14V7l11-4z" fill="var(--gold)"/><path d="M11 16.2l3.3 3.3L21.5 12" stroke="var(--ink)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><div class="brand-name">CampusCare</div><div class="brand-tag">Admin Workspace</div></div>
+    </div>
+    <!-- "active" = highlight this menu item because we are on this page -->
+    <!-- Navigation menu. The link with class="active" is the page you are on (it is highlighted by CSS) -->
+    <div class="nav">
+      <a href="dashboard.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3.5 9.5L10 4l6.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8.5V16h10V8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+      <!-- The small number badge (e.g. unread items). JavaScript updates or removes it -->
+      <a href="inbox.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M3 11l1.6-6.4A1.5 1.5 0 016 3.5h8a1.5 1.5 0 011.4 1.1L17 11" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 11h4.3l1 2h3.4l1-2H17v4.5A1.5 1.5 0 0115.5 17h-11A1.5 1.5 0 013 15.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Complaint Inbox</span><span class="badge-count">128</span></a>
+      <a href="inbox.html?view=mine" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="8.3" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-3 2.4-5 5.3-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.5 12.3l1.7 1.7 3-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Assigned to me</span></a>
+      <a href="teams.html" class="active"><svg viewBox="0 0 20 20" fill="none"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8" r="2.1" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M12.5 12.7c2 .2 3.5 1.5 3.5 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Teams</span></a>
+      <a href="analytics.html" class=""><svg viewBox="0 0 20 20" fill="none"><path d="M4 16.5V11M9 16.5V5M14 16.5v-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Analytics</span></a>
+      <a href="settings.html" class=""><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5v1.6M10 14.9v1.6M16.5 10h-1.6M5.1 10H3.5M14.6 5.4l-1.1 1.1M6.5 13.5l-1.1 1.1M14.6 14.6l-1.1-1.1M6.5 6.5L5.4 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Settings</span></a>
+    </div>
+    <!-- Logged-in user box (demo user) and a button to switch between the student and staff views -->
+    <div class="side-foot">
+      <span class="avatar" style="background:var(--slate);">JL</span>
+      <div><div class="side-foot-name">Jordan Lee</div><div class="side-foot-role">Service Admin</div></div>
+      <a class="switch small" href="../dashboard.html" title="Switch to student portal">Student view</a>
+    </div>
+  </div>
+  <!-- MAIN = the content that changes on each page -->
+  <main class="main"><div class="topline">
+  <div><h1 style="font-size:26px;">Teams &amp; routing</h1><p>Manage service teams and automatic complaint assignment.</p></div>
+</div>
+<!-- Team summary numbers -->
+<div class="stat-row" style="max-width:640px;"><div class="stat tone-gold"><div class="num">4</div><div class="label">Active teams</div></div><div class="stat tone-amber"><div class="num">12</div><div class="label">Members</div></div><div class="stat tone-forest"><div class="num">91%</div><div class="label">Routing coverage</div></div></div>
+<div class="grid-2">
+  <div class="card card-pad">
+    <h3 style="font-size:15px; margin-bottom:14px;">Service teams</h3>
+    <!-- SERVICE TEAMS. Each card links to the inbox filtered for that team (inbox.html?team=...) -->
+    <div id="teamList">
+    <a class="team-card" href="inbox.html?team=Facilities Office">
+      <div class="team-icon"><svg viewBox="0 0 20 20" fill="none" width="19" height="19"><path d="M4 17V8l6-4 6 4v9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17v-5h4v5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <div style="flex:1;">
+        <b class="small" style="display:block;">Facilities Office</b>
+        <span class="small muted">Handles maintenance, infrastructure and facility-related issues.</span>
+        <div class="topline" style="margin-top:8px; align-items:center;">
+          <div class="stack"><span class="avatar" style="background:var(--slate);" title="Marcus Reed">MR</span><span class="avatar" style="background:var(--forest);" title="Priya Menon">PM</span><span class="avatar" style="background:var(--gold);" title="Ravi Kulkarni">RK</span></div>
+          <span><span class="small muted" style="margin-right:8px;">58 open</span><span class="pill pill-progress">High</span></span>
+        </div>
+      </div>
+    </a>
+    <a class="team-card" href="inbox.html?team=IT Services">
+      <div class="team-icon"><svg viewBox="0 0 20 20" fill="none" width="19" height="19"><rect x="3" y="4" width="14" height="9" rx="1.4" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div style="flex:1;">
+        <b class="small" style="display:block;">IT Services</b>
+        <span class="small muted">Handles hardware, software and network-related issues.</span>
+        <div class="topline" style="margin-top:8px; align-items:center;">
+          <div class="stack"><span class="avatar" style="background:var(--rust);" title="Anil Kumar">AK</span><span class="avatar" style="background:var(--amber);" title="Nisha Gupta">NG</span><span class="avatar" style="background:var(--slate);" title="Jay Desai">JD</span></div>
+          <span><span class="small muted" style="margin-right:8px;">34 open</span><span class="pill pill-open">Medium</span></span>
+        </div>
+      </div>
+    </a>
+    <a class="team-card" href="inbox.html?team=Hostel Management">
+      <div class="team-icon"><svg viewBox="0 0 20 20" fill="none" width="19" height="19"><path d="M4 17V8l6-4 6 4v9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17v-5h4v5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <div style="flex:1;">
+        <b class="small" style="display:block;">Hostel Management</b>
+        <span class="small muted">Handles hostel, mess, and residence-related issues.</span>
+        <div class="topline" style="margin-top:8px; align-items:center;">
+          <div class="stack"><span class="avatar" style="background:var(--forest);" title="Suresh Kamath">SK</span><span class="avatar" style="background:var(--gold);" title="Anita Pillai">AP</span><span class="avatar" style="background:var(--rust);" title="Vikram Mehra">VM</span></div>
+          <span><span class="small muted" style="margin-right:8px;">22 open</span><span class="pill pill-closed">Low</span></span>
+        </div>
+      </div>
+    </a>
+    <a class="team-card" href="inbox.html?team=Student Affairs">
+      <div class="team-icon"><svg viewBox="0 0 20 20" fill="none" width="19" height="19"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8" r="2.1" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M12.5 12.7c2 .2 3.5 1.5 3.5 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <div style="flex:1;">
+        <b class="small" style="display:block;">Student Affairs</b>
+        <span class="small muted">Handles student services, conduct and general enquiries.</span>
+        <div class="topline" style="margin-top:8px; align-items:center;">
+          <div class="stack"><span class="avatar" style="background:var(--amber);" title="Rohit Bansal">RB</span><span class="avatar" style="background:var(--slate);" title="Sana Mirza">SM</span><span class="avatar" style="background:var(--forest);" title="Kavita Thomas">KT</span></div>
+          <span><span class="small muted" style="margin-right:8px;">14 open</span><span class="pill pill-closed">Low</span></span>
+        </div>
+      </div>
+    </a>
+    </div>
+  </div>
+  <div class="card card-pad">
+    <!-- ROUTING RULES shown to the admin. The real routing logic is the "route" table in data.js. The switches can be toggled (JS: initStaffExtras) -->
+    <h3 style="font-size:15px; margin-bottom:6px;">Automatic routing rules</h3>
+    <div>
+      <div class="rule-row">
+        <div class="rule-icon"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 17V8l6-4 6 4v9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17v-5h4v5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <!-- .toggle = on/off switch. Class "on" = enabled. JS flips the class and shows a toast message -->
+        <div style="flex:1;">When category is <b>Facilities</b>, <b>Maintenance</b> or <b>Housekeeping</b> → <b>Facilities Office</b></div><div class="toggle on" title="Toggle rule"></div><svg viewBox="0 0 20 20" fill="none" width="15" height="15" style="color:var(--text-faint);"><path d="M13.5 7.5l-6 6a2.5 2.5 0 01-3.5-3.5l6.5-6.5a1.7 1.7 0 012.4 2.4L7 11.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rule-row">
+        <div class="rule-icon"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><rect x="3" y="4" width="14" height="9" rx="1.4" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div style="flex:1;">When category is <b>IT &amp; Network</b> → <b>IT Services</b></div><div class="toggle on" title="Toggle rule"></div><svg viewBox="0 0 20 20" fill="none" width="15" height="15" style="color:var(--text-faint);"><path d="M13.5 7.5l-6 6a2.5 2.5 0 01-3.5-3.5l6.5-6.5a1.7 1.7 0 012.4 2.4L7 11.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rule-row">
+        <div class="rule-icon"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M4 17V8l6-4 6 4v9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 17v-5h4v5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div style="flex:1;">When category is <b>Hostel</b> or <b>Mess &amp; Food</b> → <b>Hostel Management</b></div><div class="toggle on" title="Toggle rule"></div><svg viewBox="0 0 20 20" fill="none" width="15" height="15" style="color:var(--text-faint);"><path d="M13.5 7.5l-6 6a2.5 2.5 0 01-3.5-3.5l6.5-6.5a1.7 1.7 0 012.4 2.4L7 11.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rule-row">
+        <div class="rule-icon"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="8" r="2.1" stroke="currentColor" stroke-width="1.6"/><path d="M3 16.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4M12.5 12.7c2 .2 3.5 1.5 3.5 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div style="flex:1;">When category is <b>Security</b> or <b>Academics</b> → <b>Student Affairs</b></div><div class="toggle on" title="Toggle rule"></div><svg viewBox="0 0 20 20" fill="none" width="15" height="15" style="color:var(--text-faint);"><path d="M13.5 7.5l-6 6a2.5 2.5 0 01-3.5-3.5l6.5-6.5a1.7 1.7 0 012.4 2.4L7 11.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rule-row">
+        <div class="rule-icon" style="background:var(--rust-tint); color:var(--rust);"><svg viewBox="0 0 20 20" fill="none" width="16" height="16"><path d="M10 3l8 14H2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div style="flex:1;">When priority is <b>Urgent</b> → <b>Notify Service Admin</b></div><div class="toggle on" title="Toggle rule"></div><svg viewBox="0 0 20 20" fill="none" width="15" height="15" style="color:var(--text-faint);"><path d="M13.5 7.5l-6 6a2.5 2.5 0 01-3.5-3.5l6.5-6.5a1.7 1.7 0 012.4 2.4L7 11.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:16px;"><span>Routing rules help requests reach the right team faster. Automated routing reduces manual effort and ensures every request is handled by the right team.</span></div>
+  </div>
+</div>
+</main>
+</div>
+<!-- end of SHELL -->
+<!--
+  SCRIPTS are loaded last so the page content already exists when they run.
+  ORDER MATTERS:
+    1. data.js         -> creates the sample data (window.CC_DATA)
+    2. translations.js -> the table of English / Hindi / Kannada / Tamil texts
+    3. i18n.js         -> language engine (translates the whole page)
+    4. script.js       -> all page logic; it uses the data from step 1 and starts i18n at the end
+    5. animations.js   -> scroll / count-up effects
+-->
+<script src="../js/data.js"></script>
+<script src="../js/translations.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/animations.js"></script>
+</body>
+</html>
